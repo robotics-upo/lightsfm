@@ -293,6 +293,7 @@ SocialForceModel::computeSocialForce(Agent &me,
         interactionVector / interactionLength;
     utils::Angle theta = interactionDirection.angleTo(diffDirection);
     double B = me.params.gamma * interactionLength;
+    theta.setRadian(theta.toRadian() + (me.params.epsilon * B));
     double thetaRad = theta.toRadian();
     double forceVelocityAmount =
         -std::exp(-diff.norm() / B - PW(me.params.nPrime * B * thetaRad));
